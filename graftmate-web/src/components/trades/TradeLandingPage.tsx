@@ -42,20 +42,44 @@ export function TradeLandingPage({ page }: TradeLandingPageProps) {
               {page.heroCopy}
             </p>
             <div className="mt-8 flex flex-col gap-4">
-              <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+              <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
                 <Button href={SIGNUP_URL} size="lg">
                   Start free
                 </Button>
                 <Button href="#example-quote" variant="secondary" size="lg">
                   See example quote
                 </Button>
+                {page.assistedPilotSetup ? (
+                  <Button
+                    href={page.assistedPilotSetup.href}
+                    variant="secondary"
+                    size="lg"
+                  >
+                    {page.assistedPilotSetup.label}
+                  </Button>
+                ) : null}
               </div>
+              {page.assistedPilotSetup?.helperText ? (
+                <p className="max-w-2xl text-sm text-muted">
+                  {page.assistedPilotSetup.helperText}
+                </p>
+              ) : null}
               <AppStoreBadge placement="hero" />
             </div>
           </div>
 
           <div className="mx-auto w-full max-w-xs sm:max-w-sm">
+            {page.exampleQuote.illustrativeCaption ? (
+              <p className="mb-3 text-center text-sm font-semibold text-foreground sm:text-left">
+                {page.exampleQuote.illustrativeCaption}
+              </p>
+            ) : null}
             <QuoteBuilderPhoneFrame quote={page.exampleQuote} priority />
+            {page.exampleQuotesDisclaimer ? (
+              <p className="mt-3 text-center text-xs leading-relaxed text-muted sm:text-left">
+                Sample data for illustration — not a live customer price.
+              </p>
+            ) : null}
           </div>
         </div>
       </section>
@@ -131,7 +155,7 @@ export function TradeLandingPage({ page }: TradeLandingPageProps) {
       >
         <div className="max-w-2xl">
           <p className="text-sm font-medium uppercase tracking-wider text-accent">
-            Example quote
+            {page.exampleQuotesDisclaimer ? "Illustrative examples" : "Example quote"}
           </p>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             What {indefiniteArticle(page.tradeSingular)}{" "}
@@ -141,9 +165,23 @@ export function TradeLandingPage({ page }: TradeLandingPageProps) {
             Describe the job in plain English. GraftMate drafts line items, VAT,
             and totals — you review everything before it goes to the customer.
           </p>
+          {page.exampleQuotesDisclaimer ? (
+            <p className="mt-4 rounded-lg border border-border-subtle bg-surface px-4 py-3 text-sm leading-relaxed text-muted">
+              {page.exampleQuotesDisclaimer}
+            </p>
+          ) : null}
         </div>
-        <div className="mt-10 max-w-xs sm:max-w-sm">
-          <QuoteBuilderPhoneFrame quote={page.exampleQuote} />
+        <div className="mt-10 flex flex-col gap-10 sm:gap-12 lg:flex-row lg:items-start lg:gap-8">
+          <ExampleQuoteMock
+            frame={page.exampleQuote}
+            caption={page.exampleQuote.illustrativeCaption}
+          />
+          {page.exampleQuoteLabourOnly ? (
+            <ExampleQuoteMock
+              frame={page.exampleQuoteLabourOnly}
+              caption={page.exampleQuoteLabourOnly.illustrativeCaption}
+            />
+          ) : null}
         </div>
       </section>
 
@@ -184,7 +222,8 @@ export function TradeLandingPage({ page }: TradeLandingPageProps) {
               <a href={SIGNUP_URL} className="font-medium text-accent hover:underline">
                 Start free in GraftMate
               </a>{" "}
-              — describe the job and send a professional quote in about two minutes.
+              {page.templateSection.preferGraftMateSuffix ??
+                "— describe the job, review the quote, then send when you are happy with the details."}
             </p>
           </div>
         </section>
@@ -240,6 +279,23 @@ export function TradeLandingPage({ page }: TradeLandingPageProps) {
           ))}
         </div>
       </section>
+    </div>
+  );
+}
+
+function ExampleQuoteMock({
+  frame,
+  caption,
+}: {
+  frame: TradePageData["exampleQuote"];
+  caption?: string;
+}) {
+  return (
+    <div className="w-full max-w-xs sm:max-w-sm">
+      {caption ? (
+        <p className="mb-3 text-sm font-semibold text-foreground">{caption}</p>
+      ) : null}
+      <QuoteBuilderPhoneFrame quote={frame} />
     </div>
   );
 }

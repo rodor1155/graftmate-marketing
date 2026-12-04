@@ -17,7 +17,7 @@ export const forKitchenBathroomFittersPage: TradePageData = {
   heroCopy:
     "Fit-out quotes need detail: supply vs fit, waste, electrics, and tiling. GraftMate helps you build line-item quotes on site, keep email with the client, and invoice when the job is signed off.",
   painIntro:
-    "Customers compare multiple fitters. A fast, professional quote helps you win the install without a late-night Word session.",
+    "Customers compare multiple fitters. A clear, professional quote helps you present the install without a late-night Word session.",
   painPoints: [
     {
       title: "Detailed quotes taking too long",
@@ -32,7 +32,7 @@ export const forKitchenBathroomFittersPage: TradePageData = {
     {
       title: "Deposit and final balance tracking",
       description:
-        "Accepted quote to invoice with visible payment status — less chasing on WhatsApp.",
+        "Accepted quote to invoice with visible payment status — less chasing on follow-up messages.",
     },
   ],
   featureIntro:
@@ -63,10 +63,19 @@ export const forKitchenBathroomFittersPage: TradePageData = {
         "Invoice from the accepted quote with the same line items and VAT breakdown.",
     },
   ],
+  exampleQuotesDisclaimer:
+    "Illustrative examples only. The names, figures and VAT lines below are sample data to show layout — not live customer prices and not tax advice. Confirm VAT on your own jobs with your accountant or HMRC guidance.",
+  assistedPilotSetup: {
+    label: "Request assisted pilot setup",
+    href: "mailto:support@graftmate.net?subject=Assisted%20pilot%20setup%20%E2%80%94%20kitchen%20%26%20bathroom%20fitters",
+    helperText:
+      "UK support can help you trial GraftMate on a real fit-out quote — line items, VAT and email sign-off.",
+  },
   exampleQuote: {
-    title: "Bathroom refit — supply & fit",
+    title: "Bathroom refit — supply & fit (illustrative)",
+    illustrativeCaption: "Supply & fit — illustrative sample",
     siteNotes:
-      "Main bathroom strip-out and refit — remove suite, first and second fix, tile walls and floor, install new WC, basin vanity and shower enclosure. Make good and dispose of waste.",
+      "Sample site notes: main bathroom strip-out and refit — remove suite, first and second fix, tile walls and floor, install new WC, basin vanity and shower enclosure. Make good and dispose of waste.",
     client: "Sample customer",
     location: "Reading",
     status: "Sent",
@@ -92,9 +101,34 @@ export const forKitchenBathroomFittersPage: TradePageData = {
       },
     ],
   },
+  exampleQuoteLabourOnly: {
+    title: "Bathroom refit — labour only (illustrative)",
+    illustrativeCaption: "Labour only — illustrative sample",
+    siteNotes:
+      "Sample site notes: customer-supplied suite and tiles. Strip-out, first and second fix, wall and floor tiling, silicone, testing and waste disposal.",
+    client: "Sample customer",
+    location: "Leeds",
+    status: "Draft",
+    subtotal: "£1,650.00",
+    vat: "£330.00",
+    vatLabel: "VAT (20%)",
+    total: "£1,980.00",
+    lines: [
+      {
+        item: "Labour",
+        description:
+          "Strip-out, plumbing first and second fix, tile walls and floor (customer materials), silicone, test and waste disposal.",
+        qty: "1",
+        unitPrice: "£1,650.00",
+        total: "£1,650.00",
+      },
+    ],
+  },
   templateSection: {
     title: "Free bathroom fitting quotation template",
-    body: "A line-item quotation layout for kitchen and bathroom installs — labour, materials, and VAT. Send the same quote from GraftMate in about two minutes.",
+    body: "A line-item quotation layout for kitchen and bathroom installs — labour, materials, and VAT. Use the same structure in GraftMate when you build your own quote.",
+    preferGraftMateSuffix:
+      "— describe the fit-out, review subtotal, VAT and total, then send when you are happy with the details.",
     downloads: [
       {
         label: "Word (.docx)",
