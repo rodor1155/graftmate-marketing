@@ -11,9 +11,14 @@ describe("trade example quotes", () => {
   it("VAT and totals add up for every trade", () => {
     const failures: string[] = [];
     for (const page of allTradePages) {
-      const errors = validateExampleQuote(page.exampleQuote);
-      if (errors.length) {
-        failures.push(`${page.slug}: ${errors.join("; ")}`);
+      for (const quote of [
+        page.exampleQuote,
+        page.exampleQuoteLabourOnly,
+      ].filter((q): q is NonNullable<typeof q> => q != null)) {
+        const errors = validateExampleQuote(quote);
+        if (errors.length) {
+          failures.push(`${page.slug} (${quote.title}): ${errors.join("; ")}`);
+        }
       }
     }
     expect(failures).toEqual([]);

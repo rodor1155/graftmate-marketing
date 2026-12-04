@@ -25,8 +25,7 @@ export function Footer() {
             <Logo />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted">
               Describe a job and get a professional quote you can review and
-              send from your phone in about two minutes. Clients, jobs, and
-              invoicing included.
+              send from your phone. Clients, jobs, and invoicing included.
             </p>
             <div className="mt-5">
               <AppStoreBadge placement="footer" />

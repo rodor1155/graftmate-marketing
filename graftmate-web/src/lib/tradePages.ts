@@ -25,6 +25,8 @@ export type TradeTemplateSection = {
     /** Placeholder until real template files are published */
     placeholder: boolean;
   }[];
+  /** Text after the “Start free in GraftMate” link in the template section */
+  preferGraftMateSuffix?: string;
 };
 
 export type ExampleQuoteLine = {
@@ -47,6 +49,8 @@ export type ExampleQuote = {
   vatLabel: string;
   total: string;
   lines: ExampleQuoteLine[];
+  /** Short visible label that the mock is sample / illustrative data */
+  illustrativeCaption?: string;
 };
 
 export type TradePageData = {
@@ -72,6 +76,15 @@ export type TradePageData = {
     description: string;
   }[];
   exampleQuote: ExampleQuote;
+  /** Optional second mock (e.g. labour-only alongside supply & fit) */
+  exampleQuoteLabourOnly?: ExampleQuote;
+  /** Page-level note that example figures are not customer prices or tax advice */
+  exampleQuotesDisclaimer?: string;
+  assistedPilotSetup?: {
+    label: string;
+    href: string;
+    helperText?: string;
+  };
   pricingCopy: string;
   faqs: {
     question: string;
