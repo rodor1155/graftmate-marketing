@@ -10,6 +10,7 @@ const staticRoutes = [
   "/pricing",
   "/terms",
   "/privacy",
+  "/dpa",
   ...resourcePageLinks.map((link) => link.href),
   ...guideRoutes.filter(
     (route) => !resourcePageLinks.some((link) => link.href === route),
