@@ -15,6 +15,9 @@ export function FooterLegalLinks() {
       <Link href="/dpa" className="hover:text-muted">
         DPA
       </Link>
+      <Link href="/support" className="hover:text-muted">
+        Support
+      </Link>
       <CookiePreferencesLink className="hover:text-muted" />
     </div>
   );
