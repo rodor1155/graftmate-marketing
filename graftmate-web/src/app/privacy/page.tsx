@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { LegalPageLinks } from "@/components/layout/LegalPageLinks";
+import {
+  LEGAL_CONTACT_EMAIL,
+  LEGAL_ENTITY,
+  LEGAL_LAST_UPDATED,
+  LEGAL_SUPPORT_EMAIL,
+  legalEntityDescription,
+} from "@/lib/legal";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | GraftMate",
-  description:
-    "Privacy Policy for GraftMate, a trading name of Ross Ellner, trading as Rodor Technologies. How we collect, use, and protect your personal data under UK GDPR.",
+  description: `Privacy Policy for GraftMate, operated by ${legalEntityDescription()}. How we collect, use, and protect personal data under UK GDPR.`,
 };
 
 export default function PrivacyPolicyPage() {
@@ -13,22 +20,40 @@ export default function PrivacyPolicyPage() {
       <h1 className="font-display text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
         Privacy Policy
       </h1>
-      <p className="mt-4 text-sm text-muted-dim">Last updated: November 2026</p>
+      <p className="mt-4 text-sm text-muted-dim">
+        Last updated: {LEGAL_LAST_UPDATED}
+      </p>
 
       <div className="prose-custom mt-10 space-y-10 text-muted [&_a]:text-secondary [&_a]:underline [&_a]:underline-offset-2 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-foreground [&_p]:leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:space-y-1">
         <section>
           <h2>1. Who We Are</h2>
           <p>
-            GraftMate is a trading name of <strong>Ross Ellner</strong>,
-            trading as <strong>Rodor Technologies</strong>, a sole trader
-            based in England. References to &ldquo;we&rdquo;, &ldquo;us&rdquo;,
-            or &ldquo;our&rdquo; in this policy refer to Ross Ellner trading as
-            Rodor Technologies.
+            GraftMate is operated by <strong>{LEGAL_ENTITY.name}</strong> (
+            {LEGAL_ENTITY.status}). References to &ldquo;we&rdquo;,
+            &ldquo;us&rdquo;, or &ldquo;our&rdquo; in this policy refer to{" "}
+            {LEGAL_ENTITY.name}.
           </p>
           <p>
-            If you have any questions about how we handle your personal data,
-            please contact us at{" "}
-            <a href="mailto:info@rodortech.com">info@rodortech.com</a>.
+            <strong>Controller and processor roles.</strong> For your GraftMate
+            account, billing, and our operation of the platform, we act as a{" "}
+            <strong>data controller</strong> under UK GDPR. When you store or
+            process personal data about your clients, suppliers, or other third
+            parties in GraftMate, you are typically the <strong>controller</strong>{" "}
+            for that data and we act as your <strong>processor</strong>, as set
+            out in our UK GDPR Article 28{" "}
+            <Link href="/dpa">Data Processing Addendum</Link> (&ldquo;DPA&rdquo;),
+            which forms part of our contract with you. See also our{" "}
+            <Link href="/terms">Terms &amp; Conditions</Link>.
+          </p>
+          <p>
+            If you have questions about how we handle personal data, contact us
+            at{" "}
+            <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>{" "}
+            (support:{" "}
+            <a href={`mailto:${LEGAL_SUPPORT_EMAIL}`}>
+              {LEGAL_SUPPORT_EMAIL}
+            </a>
+            ).
           </p>
         </section>
 
@@ -51,127 +76,189 @@ export default function PrivacyPolicyPage() {
               information about the jobs you manage through the platform.
             </li>
             <li>
-              <strong>Financial data</strong> — payment information processed
-              via Stripe (we do not store card details ourselves).
+              <strong>Client and third-party data</strong> — contact details,
+              addresses, job notes, messages, and other information you choose
+              to store about your customers and contacts (you are responsible
+              for having a lawful basis to collect and upload this data).
             </li>
             <li>
-              <strong>Usage data</strong> — how you interact with the GraftMate
-              application, including pages visited, features used, and session
-              activity.
+              <strong>Financial data</strong> — subscription and payment
+              metadata processed via Stripe or Apple App Store in-app purchases
+              (we do not store full card numbers).
             </li>
             <li>
-              <strong>Communications data</strong> — messages or support
-              requests you send to us.
+              <strong>Usage data</strong> — how you interact with GraftMate,
+              including features used and session activity.
+            </li>
+            <li>
+              <strong>Communications data</strong> — support requests and
+              correspondence with us; email or optional WhatsApp content you
+              connect to the service.
+            </li>
+            <li>
+              <strong>Integration data</strong> — OAuth tokens and connection
+              metadata for optional integrations (e.g. Gmail, Xero), stored
+              securely server-side.
             </li>
           </ul>
           <p>
-            We only collect data that is necessary to provide the GraftMate
-            service or to comply with a legal obligation.
+            We only collect data that is necessary to provide GraftMate, to
+            comply with law, or as you instruct through optional features.
           </p>
         </section>
 
         <section>
           <h2>3. How We Use Your Data</h2>
-          <p>We use your personal data for the following purposes:</p>
+          <p>We use personal data for the following purposes:</p>
           <ul>
             <li>To create and manage your GraftMate account.</li>
             <li>
               To provide the GraftMate service, including AI-assisted quote
-              generation, unified inbox, client management, and invoicing.
+              generation, unified inbox, client management, invoicing, and
+              optional integrations you enable.
             </li>
             <li>
-              To process subscription payments and maintain your billing
-              history.
+              To process subscription payments (Stripe on the web, Apple on iOS)
+              and maintain billing history.
             </li>
             <li>
-              To send you transactional emails (e.g. account confirmations,
-              password resets, and invoice notifications) via our email
-              provider, Resend.
+              To send transactional emails via Resend (e.g. account
+              confirmations, security notices, and notifications you configure).
             </li>
             <li>
-              To improve and develop the GraftMate platform, using aggregated
-              and anonymised analytics data.
+              To operate optional channels you connect (e.g. Twilio for
+              WhatsApp, Google for Gmail) solely to deliver those features.
             </li>
-            <li>To respond to support queries and account requests.</li>
+            <li>
+              To monitor reliability and security, including error reporting via
+              Sentry where enabled.
+            </li>
+            <li>
+              To improve and develop GraftMate using aggregated and anonymised
+              analytics where permitted (see section 6 for marketing-site
+              cookies).
+            </li>
+            <li>To respond to support queries and legal requests.</li>
             <li>To comply with applicable law and legal obligations.</li>
           </ul>
           <p>
-            The legal basis for processing is primarily the performance of a
-            contract with you (providing the GraftMate service), our legitimate
-            interests in improving the service, and your consent where
-            applicable.
+            The legal basis for processing is primarily performance of a
+            contract with you, our legitimate interests in running and improving
+            a secure B2B service, compliance with law, and your consent where
+            required (e.g. optional analytics on the marketing site).
           </p>
         </section>
 
         <section>
           <h2>4. Data Storage</h2>
           <p>
-            Your data is stored using <strong>Supabase</strong>, a database and
-            authentication platform. Our Supabase project is hosted in the{" "}
-            <strong>European Union (EU)</strong>. Supabase implements
-            industry-standard security measures including encryption at rest and
-            in transit.
+            Your data is stored using <strong>Supabase</strong> (database,
+            authentication, and file storage). Our primary Supabase project is
+            hosted in the <strong>European Union</strong>. Supabase uses
+            encryption in transit and at rest and industry-standard access
+            controls.
           </p>
           <p>
-            We retain your personal data for as long as your account is active
-            or as needed to provide the service. If you close your account, we
-            will delete or anonymise your data within a reasonable period,
-            unless we are required to retain it by law.
+            We retain personal data for as long as your account is active or as
+            needed to provide the service. If you close your account, we delete
+            or anonymise data within a reasonable period unless we must retain
+            it by law or as described in the DPA.
           </p>
         </section>
 
         <section>
-          <h2>5. Third-Party Processors</h2>
+          <h2>5. Sub-Processors</h2>
           <p>
-            We share your data only with trusted third-party service providers
-            (&ldquo;processors&rdquo;) who act on our instructions and in
-            accordance with this policy. These include:
+            We use trusted sub-processors who process personal data on our
+            instructions, under contracts consistent with UK GDPR Article 28.
+            The current list includes:
           </p>
           <ul>
             <li>
-              <strong>Supabase</strong> — database, authentication, and storage.
-              Data is hosted in the EU.
+              <strong>Supabase</strong> — database, authentication, and storage
+              (EU hosting for our primary project).
             </li>
             <li>
-              <strong>Resend</strong> — transactional email delivery (e.g.
-              account and notification emails). Resend processes your email
-              address to deliver messages on our behalf.
+              <strong>Vercel</strong> — hosting and delivery of the marketing
+              site and GraftMate application infrastructure.
             </li>
             <li>
-              <strong>Stripe</strong> — payment processing and subscription
-              management. Stripe is a PCI DSS-compliant payment processor. We do
-              not store your card details; Stripe handles all payment data
-              directly.
+              <strong>Stripe</strong> — web subscription and payment processing
+              (PCI DSS-compliant; card data handled by Stripe).
             </li>
             <li>
-              <strong>Anthropic</strong> — AI processing used to generate
-              quote drafts and other AI-assisted features. Relevant job
-              description text is sent to Anthropic&apos;s API to produce
-              output; Anthropic&apos;s data handling is governed by their
-              privacy policy and enterprise data-use commitments.
+              <strong>Apple App Store</strong> — in-app purchase and
+              subscription billing for the GraftMate iOS app (Apple processes
+              payment and subscription data under its own policies).
             </li>
             <li>
-              <strong>Google Analytics</strong> — on graftmate.net we load
-              Google Analytics 4 only after you accept analytics cookies in
-              our cookie banner (see section 6). The GraftMate app may use
-              Google Analytics under separate notices in the application.
+              <strong>Resend</strong> — transactional email delivery.
             </li>
             <li>
-              <strong>Vercel</strong> — hosting for the marketing site and the
-              GraftMate application. On graftmate.net, Vercel Web Analytics runs
-              only after you accept analytics cookies; we do not rely on
-              legitimate interest alone for this tool on the marketing site.
+              <strong>AI providers</strong> — including providers such as
+              Anthropic and others we use to power AI-assisted quoting, parsing,
+              and filing features. We send only the text and context needed for
+              the feature you use; data handling is governed by our agreements
+              with those providers and their published policies.
+            </li>
+            <li>
+              <strong>Twilio</strong> — optional WhatsApp messaging when you
+              enable that integration.
+            </li>
+            <li>
+              <strong>Google</strong> — optional Gmail (and related Google)
+              integration when you connect your account via OAuth.
+            </li>
+            <li>
+              <strong>Sentry</strong> — error monitoring and diagnostics to
+              improve reliability (may include technical metadata and limited
+              session context).
             </li>
           </ul>
           <p>
-            We do not sell your personal data to third parties and we do not
-            permit processors to use your data for their own purposes beyond
-            delivering their service to us.
+            We do not sell personal data. Sub-processors may not use your data
+            for their own marketing purposes. Material changes to sub-processors
+            are addressed in the DPA.
+          </p>
+        </section>
+
+        <section>
+          <h2>6. Xero Integration (One-Way Push)</h2>
+          <p>
+            If you connect Xero, GraftMate offers a <strong>one-way push</strong>{" "}
+            to Xero: invoices, contacts, or related records are sent to your
+            Xero organisation only when <strong>you instruct</strong> us to (for
+            example by confirming a sync or push action). We do not continuously
+            import your Xero ledger into GraftMate through this integration.
+          </p>
+          <ul>
+            <li>
+              Data pushed to Xero is transmitted using Xero&apos;s APIs under
+              your authorisation; it is <strong>not sent to AI providers</strong>{" "}
+              for quote generation or filing features.
+            </li>
+            <li>
+              OAuth tokens and connection metadata are stored <strong>
+                server-side
+              </strong>{" "}
+              with access controls; we do not expose long-lived tokens to the
+              browser.
+            </li>
+            <li>
+              You can <strong>disconnect Xero</strong> at any time in GraftMate
+              Settings, which revokes our ability to push on your behalf until
+              you reconnect.
+            </li>
+          </ul>
+          <p>
+            Xero acts as an independent controller for data in your Xero account;
+            see Xero&apos;s privacy notice for how they process data on their
+            side.
           </p>
         </section>
 
         <section id="cookies">
-          <h2>6. Cookies</h2>
+          <h2>7. Cookies</h2>
           <p>
             This section describes cookies and similar technologies on{" "}
             <strong>graftmate.net</strong> (the marketing site). The GraftMate
@@ -179,114 +266,67 @@ export default function PrivacyPolicyPage() {
             features; those are listed below for reference.
           </p>
           <p>
-            Under the UK Privacy and Electronic Communications Regulations
-            (PECR) and UK GDPR, we ask for your consent before setting optional
+            Under UK PECR and UK GDPR, we ask for consent before setting optional
             analytics on the marketing site. When you first visit graftmate.net,
             a cookie banner offers equally prominent <strong>Accept</strong> and{" "}
-            <strong>Reject</strong> choices. Your choice is stored in your
-            browser so we can remember it on later visits. You can change your
-            choice at any time via <strong>Cookie settings</strong> in the site
-            footer.
+            <strong>Reject</strong> choices. You can change your choice via{" "}
+            <strong>Cookie settings</strong> in the site footer.
           </p>
           <p>
-            <strong>Strictly necessary storage</strong> — we store your
-            analytics choice under the key{" "}
-            <code>graftmate_analytics_consent</code> in{" "}
-            <code>localStorage</code> so the site can honour Accept or Reject.
-            This is required to operate the consent mechanism and is not used for
-            advertising.
+            <strong>Strictly necessary storage</strong> — we store your analytics
+            choice under <code>graftmate_analytics_consent</code> in{" "}
+            <code>localStorage</code> to honour Accept or Reject.
           </p>
           <p>
             <strong>Analytics (consent required on graftmate.net)</strong> — if
-            you accept analytics, we load:
-          </p>
-          <ul>
-            <li>
-              <strong>Google Analytics 4</strong> — measurement ID{" "}
-              <code>G-Z4N9PVFF88</code>. Google may set cookies such as{" "}
-              <code>_ga</code> and <code>_ga_&lt;container-id&gt;</code> (typically
-              up to about 2 years). We use Google Consent Mode v2 with analytics
-              storage denied until you accept.
-            </li>
-            <li>
-              <strong>Vercel Web Analytics</strong> — page-view statistics for
-              graftmate.net. Although Vercel describes this product as
-              privacy-oriented, on this marketing site we only enable it after
-              you accept analytics cookies alongside GA4, rather than treating
-              it as cookieless legitimate interest.
-            </li>
-          </ul>
-          <p>
-            If you reject analytics, we do not load Google Analytics or Vercel
-            Web Analytics on graftmate.net. We use no advertising cookies on the
-            marketing site.
+            you accept analytics, we may load Google Analytics 4 and Vercel Web
+            Analytics as described in our cookie banner. We use Google Consent
+            Mode with analytics storage denied until you accept.
           </p>
           <p>
             <strong>Essential cookies (GraftMate app)</strong>:
           </p>
           <ul>
             <li>
-              <code>sb-…-auth-token</code> — Supabase sign-in session cookies
-              that keep you signed in. They may be split into several parts.
+              <code>sb-…-auth-token</code> — Supabase session cookies.
             </li>
             <li>
-              <code>graftmate_native_shell</code> — marks a session started in
-              the GraftMate iOS app; lasts 2 hours.
+              <code>graftmate_native_shell</code> — marks a session from the
+              GraftMate iOS app.
             </li>
             <li>
-              <code>gmail_oauth_state</code> and{" "}
-              <code>calendar_oauth_state_&lt;provider&gt;</code> — short-lived
-              security cookies used while you connect a Gmail account or
-              calendar.
+              <code>gmail_oauth_state</code> and related short-lived OAuth state
+              cookies while you connect Gmail or calendar providers.
             </li>
           </ul>
+        </section>
+
+        <section>
+          <h2>8. International Transfers</h2>
           <p>
-            <strong>Device storage (not cookies)</strong> — the GraftMate app
-            also keeps small preferences on your device, such as your theme,
-            banners you have dismissed, and review-prompt state.
+            Some sub-processors may process data outside the UK. Where required,
+            we rely on appropriate safeguards such as the UK International Data
+            Transfer Agreement (IDTA) or equivalent mechanisms described in the{" "}
+            <Link href="/dpa">DPA</Link>.
           </p>
         </section>
 
         <section>
-          <h2>7. Your Rights Under UK GDPR</h2>
+          <h2>9. Your Rights Under UK GDPR</h2>
           <p>
-            As a data subject under the UK General Data Protection Regulation
-            (UK GDPR), you have the following rights regarding your personal
-            data:
+            As a data subject, you have rights including access, rectification,
+            erasure, restriction, objection, and data portability, subject to
+            legal exceptions. To exercise rights relating to data we control,
+            email{" "}
+            <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>{LEGAL_CONTACT_EMAIL}</a>.
+            We respond within one month in most cases.
           </p>
-          <ul>
-            <li>
-              <strong>Right of access</strong> — you can request a copy of the
-              personal data we hold about you.
-            </li>
-            <li>
-              <strong>Right to rectification</strong> — you can ask us to
-              correct inaccurate or incomplete data.
-            </li>
-            <li>
-              <strong>Right to erasure</strong> — you can ask us to delete your
-              personal data where there is no legitimate reason for us to
-              continue processing it.
-            </li>
-            <li>
-              <strong>Right to data portability</strong> — you can request that
-              we provide your data in a structured, commonly used,
-              machine-readable format.
-            </li>
-            <li>
-              <strong>Right to restrict processing</strong> — you can ask us to
-              suspend the processing of your data in certain circumstances.
-            </li>
-            <li>
-              <strong>Right to object</strong> — you can object to processing
-              based on legitimate interests.
-            </li>
-          </ul>
           <p>
-            To exercise any of these rights, please email us at{" "}
-            <a href="mailto:info@rodortech.com">info@rodortech.com</a>. We will
-            respond within 30 days. You also have the right to lodge a complaint
-            with the{" "}
+            For data you control about your clients, you are responsible for
+            handling their requests; we assist you as processor under the DPA.
+          </p>
+          <p>
+            You may lodge a complaint with the{" "}
             <a
               href="https://ico.org.uk"
               target="_blank"
@@ -299,60 +339,62 @@ export default function PrivacyPolicyPage() {
         </section>
 
         <section>
-          <h2>8. Data Security</h2>
+          <h2>10. Data Security</h2>
           <p>
-            We take reasonable technical and organisational measures to protect
-            your personal data from unauthorised access, loss, or disclosure.
-            These include encrypted data storage, HTTPS for all data in transit,
-            and access controls that limit who within Rodor Technologies can
-            access personal data.
+            We implement technical and organisational measures including HTTPS,
+            encryption at rest where supported by our infrastructure, access
+            controls, and monitoring. No method of transmission or storage is
+            completely secure; please use strong passwords and protect your
+            devices.
           </p>
         </section>
 
         <section>
-          <h2>9. Changes to This Policy</h2>
+          <h2>11. Changes to This Policy</h2>
           <p>
             We may update this Privacy Policy from time to time. We will post
-            any changes on this page with an updated &ldquo;last updated&rdquo;
-            date. For significant changes, we will notify you by email or via a
-            notice in the GraftMate application.
+            changes on this page with an updated date. For significant changes,
+            we will notify you by email or in-app notice where appropriate.
           </p>
         </section>
 
         <section>
-          <h2>10. Contact</h2>
+          <h2>12. Contact</h2>
           <p>
-            If you have any questions, concerns, or requests relating to this
-            Privacy Policy or how Rodor Technologies handles your personal
-            data, please contact us:
+            Questions about this Privacy Policy or how {LEGAL_ENTITY.name}{" "}
+            handles personal data:
           </p>
           <ul>
             <li>
               <strong>Email:</strong>{" "}
-              <a href="mailto:info@rodortech.com">info@rodortech.com</a>
+              <a href={`mailto:${LEGAL_CONTACT_EMAIL}`}>
+                {LEGAL_CONTACT_EMAIL}
+              </a>
             </li>
             <li>
-              <strong>Operator:</strong> Ross Ellner, trading as Rodor
-              Technologies (sole trader)
+              <strong>Support:</strong>{" "}
+              <a href={`mailto:${LEGAL_SUPPORT_EMAIL}`}>
+                {LEGAL_SUPPORT_EMAIL}
+              </a>
             </li>
             <li>
-              <strong>Address:</strong> Suite 861, 80A Ruskin Ave, Welling
-              DA16 3QQ
+              <strong>Entity:</strong> {LEGAL_ENTITY.name} ({LEGAL_ENTITY.status}
+              )
+            </li>
+            <li>
+              <strong>Address:</strong> {LEGAL_ENTITY.addressLines.join(", ")}
             </li>
           </ul>
+          <p className="mt-4">
+            Related documents:{" "}
+            <Link href="/terms">Terms &amp; Conditions</Link> &middot;{" "}
+            <Link href="/dpa">Data Processing Addendum</Link>
+          </p>
         </section>
       </div>
 
       <div className="mt-12 border-t border-border-subtle pt-8">
-        <p className="text-sm text-muted-dim">
-          <Link href="/terms" className="text-secondary hover:underline">
-            Terms &amp; Conditions
-          </Link>{" "}
-          &middot;{" "}
-          <Link href="/" className="text-secondary hover:underline">
-            Back to GraftMate
-          </Link>
-        </p>
+        <LegalPageLinks />
       </div>
     </div>
   );
