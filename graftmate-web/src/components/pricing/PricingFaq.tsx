@@ -1,12 +1,18 @@
 import {
   FAQ_AFTER_TRIAL_ANSWER,
   FAQ_AFTER_TRIAL_QUESTION,
+  FAQ_CHRISTMAS_OFFER_ANSWER,
+  FAQ_CHRISTMAS_OFFER_QUESTION,
 } from "@/lib/promo";
 
 const faqs = [
   {
     question: FAQ_AFTER_TRIAL_QUESTION,
     answer: FAQ_AFTER_TRIAL_ANSWER,
+  },
+  {
+    question: FAQ_CHRISTMAS_OFFER_QUESTION,
+    answer: FAQ_CHRISTMAS_OFFER_ANSWER,
   },
   {
     question: "Can I cancel anytime?",
