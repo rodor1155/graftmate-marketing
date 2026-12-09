@@ -21,7 +21,7 @@ const faqs = [
   {
     question: "Is VAT included?",
     answer:
-      "Prices shown exclude VAT. If you're VAT registered, VAT will be added to your subscription invoice as applicable.",
+      "All prices include VAT. Rodor Technologies is not VAT registered, so no VAT is added at checkout.",
   },
   {
     question: "What payment methods do you accept?",
