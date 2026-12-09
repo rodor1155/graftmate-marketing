@@ -1,4 +1,9 @@
-import { getPricingCardBadge, getPricingCardDetail } from "@/lib/promo";
+import {
+  getChristmasOfferDetail,
+  getChristmasOfferHeadline,
+  getPricingCardBadge,
+  getPricingCardDetail,
+} from "@/lib/promo";
 
 export function PricingOfferCopy() {
   return (
@@ -12,6 +17,14 @@ export function PricingOfferCopy() {
           /month
         </span>
       </p>
+      <div className="mt-4 rounded-lg border border-primary/20 bg-primary/5 px-4 py-3 text-left">
+        <p className="text-sm font-medium leading-relaxed text-foreground">
+          {getChristmasOfferHeadline()}
+        </p>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+          {getChristmasOfferDetail()}
+        </p>
+      </div>
       <p className="mt-4 text-base leading-relaxed text-muted">
         {getPricingCardDetail()}
       </p>

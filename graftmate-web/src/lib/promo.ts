@@ -50,3 +50,22 @@ export const FAQ_AFTER_TRIAL_ANSWER =
 
 export const BROWSER_ON_ANY_PHONE_COPY =
   "No iPhone? GraftMate works in the browser on any phone, including Android.";
+
+export const CHRISTMAS_OFFER_HEADLINE =
+  "Christmas offer: 50% off for life. Sign up before 25 December and enter CHRISTMAS50 at checkout.";
+
+export const CHRISTMAS_OFFER_DETAIL =
+  "Applies to new subscriptions started before 25 December. The discount is 50% off the monthly price for as long as your subscription continues.";
+
+export function getChristmasOfferHeadline(): string {
+  return CHRISTMAS_OFFER_HEADLINE;
+}
+
+export function getChristmasOfferDetail(): string {
+  return CHRISTMAS_OFFER_DETAIL;
+}
+
+export const FAQ_CHRISTMAS_OFFER_QUESTION = "How does the Christmas offer work?";
+
+export const FAQ_CHRISTMAS_OFFER_ANSWER =
+  "Sign up before 25 December and enter CHRISTMAS50 at checkout. The offer applies to new subscriptions started before 25 December and gives you 50% off the monthly price for as long as your subscription continues.";
